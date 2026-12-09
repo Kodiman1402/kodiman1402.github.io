@@ -1,0 +1,342 @@
+/* --- VARIABLEN --- */
+/* Hier kannst du deine Neon-Farben ganz leicht anpassen */
+:root {
+    --bg-color: #050505;        /* Sehr dunkles Grau, fast Schwarz */
+    --neon-blue: #00f3ff;       /* Cyberpunk Cyan/Blau */
+    --neon-pink: #ff003c;       /* Cyberpunk Neon-Pink */
+    --neon-yellow: #fcee0a;     /* Cyberpunk Gelb */
+    --text-color: #e0e0e0;      /* Helles Grau für normale Texte */
+    --font-main: 'Share Tech Mono', monospace; /* Hacker-Schriftart */
+    --font-heading: 'Orbitron', sans-serif;    /* Futuristische Überschriften */
+}
+
+/* --- GRUNDEINSTELLUNGEN --- */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-main);
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    overflow-x: hidden; /* Verhindert seitliches Scrollen bei Effekten */
+}
+
+/* Hintergrund-Effekt: Alte Röhrenmonitore (Scanlines) */
+.scanlines {
+    position: fixed;
+    top: 0; left: 0; width: 100vw; height: 100vh;
+    background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.06), rgba(0, 255, 0, 0.02), rgba(0, 0, 255, 0.06));
+    background-size: 100% 2px, 3px 100%;
+    pointer-events: none; /* Klicks gehen durch diesen Layer hindurch */
+    z-index: 100;
+}
+
+/* --- HEADER & GLITCH EFFEKT --- */
+header {
+    text-align: center;
+    padding: 4rem 1rem 2rem 1rem;
+    border-bottom: 2px solid var(--neon-pink);
+    box-shadow: 0 5px 15px rgba(255, 0, 60, 0.2); /* Rosa Leuchten unter dem Header */
+}
+
+.glitch {
+    font-family: var(--font-heading);
+    font-size: 3rem;
+    color: var(--neon-blue);
+    text-transform: uppercase;
+    position: relative;
+    display: inline-block;
+    /* Neon-Leuchten für den Text */
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+    margin-bottom: 0.5rem;
+}
+
+.subtitle {
+    color: var(--neon-yellow);
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+}
+
+/* --- INHALTSBEREICH (KARTEN) --- */
+.container {
+    max-width: 800px;
+    margin: 3rem auto;
+    padding: 0 1rem;
+}
+
+.cyber-card {
+    background: #111;
+    border: 1px solid var(--neon-blue);
+    padding: 2rem;
+    margin-bottom: 2rem;
+    position: relative;
+    /* Kasten-Leuchten (Neon-Rahmen) */
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.3), inset 0 0 15px rgba(0, 243, 255, 0.1);
+}
+
+/* Ein kleines Deko-Element an der oberen linken Ecke der Karte */
+.cyber-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 20px; height: 20px;
+    border-top: 3px solid var(--neon-blue);
+    border-left: 3px solid var(--neon-blue);
+}
+
+h2 {
+    font-family: var(--font-heading);
+    color: var(--neon-pink);
+    border-bottom: 1px dashed var(--neon-pink);
+    padding-bottom: 0.5rem;
+    text-shadow: 0 0 8px var(--neon-pink);
+}
+
+.project-list {
+    list-style: none;
+    padding: 0;
+}
+
+.project-list li {
+    margin-bottom: 1rem;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+/* Eigene Aufzählungszeichen (ein blinkendes Viereck) */
+.project-list li::before {
+    content: '>';
+    position: absolute;
+    left: 0;
+    color: var(--neon-yellow);
+    font-weight: bold;
+}
+
+.highlight {
+    color: var(--neon-blue);
+    font-weight: bold;
+}
+
+/* --- FOOTER --- */
+footer {
+    text-align: center;
+    padding: 2rem;
+    color: #666;
+    border-top: 1px solid #333;
+    font-size: 0.9rem;
+}
+
+/* --- BUTTONS & SUPPORT --- */
+.button-container {
+    display: flex;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap; /* Bricht um, falls der Handybildschirm zu schmal ist */
+}
+
+/* Grunddesign für beide Buttons */
+.cyber-button {
+    display: inline-block;
+    padding: 10px 20px;
+    font-family: var(--font-main);
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    text-decoration: none;
+    background-color: transparent;
+    border: 2px solid;
+    position: relative;
+    transition: all 0.3s ease; /* Weicher Übergang beim Hovern */
+    cursor: pointer;
+}
+
+/* Spezifisches Design für den Ko-Fi Button (Pink) */
+.btn-kofi {
+    border-color: var(--neon-pink);
+    color: var(--neon-pink);
+    box-shadow: 0 0 5px var(--neon-pink), inset 0 0 5px var(--neon-pink);
+}
+
+.btn-kofi:hover {
+    background-color: var(--neon-pink);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--neon-pink), inset 0 0 10px var(--neon-pink);
+}
+
+/* Spezifisches Design für den PayPal Button (Blau) */
+.btn-paypal {
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+    box-shadow: 0 0 5px var(--neon-blue), inset 0 0 5px var(--neon-blue);
+}
+
+.btn-paypal:hover {
+    background-color: var(--neon-blue);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--neon-blue), inset 0 0 10px var(--neon-blue);
+}
+
+/* --- JAVASCRIPT EFFEKTE --- */
+/* Das ist der blinkende Unterstrich am Ende des Textes */
+.cursor::after {
+    content: '_';
+    animation: blink 1s step-end infinite;
+}
+
+/* Animation für das Blinken */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- PROFILBILD --- */
+.profile-container {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: center;
+}
+
+.cyber-avatar {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    /* Leicht abgerundete Ecken sehen modern und sauber aus. Rahmen und Clip-Path sind entfernt. */
+    border-radius: 10px; 
+    transition: all 0.4s ease-in-out;
+}
+
+.cyber-avatar:hover {
+    transform: scale(1.05); /* Minimaler Zoom beim Drüberfahren bleibt erhalten */
+    cursor: pointer;
+    /* Ein leichtes Leuchten beim Drüberfahren passt super zum Style */
+    filter: drop-shadow(0 0 15px var(--neon-blue));
+}
+
+/* --- PROJEKT-LINKS --- */
+.cyber-link {
+    color: var(--neon-blue); /* Unser helles Neon-Cyan! Viel besser lesbar als das Standard-Dunkelblau */
+    text-decoration: none;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+.cyber-link:hover {
+    color: var(--neon-pink); /* Beim Drüberfahren mit der Maus wird der Link Neon-Pink */
+    text-shadow: 0 0 8px var(--neon-pink);
+}
+
+/* --- SKILLS & LADEBALKEN --- */
+.skills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.skill {
+    display: flex;
+    align-items: center;
+}
+
+.skill-name {
+    width: 120px;
+    color: var(--neon-yellow);
+    font-weight: bold;
+}
+
+.skill-bar {
+    flex-grow: 1; /* Nimmt den restlichen Platz ein */
+    height: 15px;
+    background-color: #050505;
+    border: 1px solid #333;
+    margin: 0 1rem;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Die Animation, die den Balken füllt */
+.skill-level {
+    height: 100%;
+    background-color: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    /* Der Balken wächst von 0 auf seine angegebene Breite */
+    animation: fillBar 1.5s ease-out forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+}
+
+@keyframes fillBar {
+    to { transform: scaleX(1); }
+}
+
+.skill-percent {
+    width: 40px;
+    text-align: right;
+    color: var(--text-color);
+}
+
+/* --- KONTAKTFORMULAR --- */
+.cyber-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group label {
+    color: var(--neon-pink);
+}
+
+.input-group input, .input-group textarea {
+    background-color: #050505;
+    border: 1px solid #333;
+    color: var(--neon-blue);
+    padding: 12px;
+    font-family: var(--font-main);
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+/* Wenn man in das Textfeld klickt, leuchtet es auf */
+.input-group input:focus, .input-group textarea:focus {
+    border-color: var(--neon-blue);
+    box-shadow: 0 0 10px rgba(0, 243, 255, 0.3);
+}
+
+.btn-submit {
+    border-color: var(--neon-blue);
+    color: var(--neon-blue);
+    align-self: flex-start; /* Button klebt links statt sich über die ganze Breite zu ziehen */
+}
+
+.btn-submit:hover {
+    background-color: var(--neon-blue);
+    color: var(--bg-color);
+    box-shadow: 0 0 15px var(--neon-blue);
+}
+
+/* --- SOCIAL ICONS --- */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1.5rem;
+}
+
+.social-icon {
+    color: var(--text-color);
+    font-size: 2rem; /* Macht die Icons schön groß */
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.social-icon:hover {
+    color: var(--neon-yellow);
+    text-shadow: 0 0 15px var(--neon-yellow);
+    transform: translateY(-5px); /* Die Icons hüpfen leicht nach oben */
+}
